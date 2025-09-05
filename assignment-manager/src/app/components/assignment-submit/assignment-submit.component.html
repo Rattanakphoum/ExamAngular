@@ -1,0 +1,65 @@
+<div class="p-grid p-justify-center" *ngIf="assignment && !loading">
+  <div class="p-col-10">
+    <p-button icon="pi pi-arrow-left" label="Back to Assignment" 
+              styleClass="p-button-text" 
+              [routerLink]="['/assignment', assignment.id]"></p-button>
+    
+    <p-card>
+      <h1>Submit: {{assignment.title}}</h1>
+      <p class="course-badge" style="display: inline-block;">{{assignment.course}}</p>
+      
+      <p><strong>Due Date:</strong> {{assignment.dueDate | date:'full'}}</p>
+      
+      <div class="submission-form">
+        <h3>Submission Type</h3>
+        <p-selectButton [options]="[
+          {label: 'Text Submission', value: 'text', icon: 'pi pi-file'},
+          {label: 'File Upload', value: 'file', icon: 'pi pi-upload'}
+        ]" [(ngModel)]="submissionType"></p-selectButton>
+
+        <div *ngIf="submissionType === 'text'">
+          <h3>Your Submission</h3>
+          <textarea pInputTextarea [(ngModel)]="textSubmission" 
+                    rows="10" style="width: 100%" placeholder="Enter your submission here..."></textarea>
+        </div>
+
+        <div *ngIf="submissionType === 'file'">
+          <h3>Upload File</h3>
+          <p>Supported formats: PDF, DOC, DOCX, TXT, ZIP (Max size: 10MB)</p>
+          
+          <div class="file-upload-container">
+            <p-fileUpload mode="basic" chooseLabel="Select File" 
+                          (onSelect)="onFileSelect($event)"
+                          accept=".pdf,.doc,.docx,.txt,.zip,.rar"></p-fileUpload>
+            <p *ngIf="selectedFile" style="margin-top: 1rem;">
+              <i class="pi pi-file"></i> Selected file: <strong>{{selectedFile.name}}</strong> 
+              ({{selectedFile.size | fileSize}})
+            </p>
+          </div>
+        </div>
+
+        <div class="p-grid" style="margin-top: 2rem;">
+          <div class="p-col-6">
+            <button pButton type="button" label="Cancel" 
+                    class="p-button-text" 
+                    [routerLink]="['/assignment', assignment.id]"></button>
+          </div>
+          <div class="p-col-6 text-right">
+            <button pButton type="button" label="Submit Assignment" 
+                    icon="pi pi-check" (click)="submitAssignment()"
+                    [loading]="submitting"></button>
+          </div>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</div>
+
+<div *ngIf="loading" class="p-grid p-justify-center">
+  <div class="p-col-10" style="text-align: center;">
+    <p-progressSpinner></p-progressSpinner>
+    <p>Loading assignment details...</p>
+  </div>
+</div>
+
+<p-toast></p-toast>

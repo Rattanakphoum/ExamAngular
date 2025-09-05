@@ -1,0 +1,70 @@
+<div class="p-grid p-justify-center" *ngIf="assignment && !loading">
+  <div class="p-col-10">
+    <p-button icon="pi pi-arrow-left" label="Back to List" 
+              styleClass="p-button-text" routerLink="/"></p-button>
+    
+    <p-card>
+      <div class="p-grid">
+        <div class="p-col-8">
+          <h1 style="margin-top: 0;">{{assignment.title}}</h1>
+          <span class="course-badge">{{assignment.course}}</span>
+        </div>
+        <div class="p-col-4 text-right">
+          <button pButton type="button" icon="pi pi-upload" 
+                  label="Submit Work" (click)="navigateToSubmit()"
+                  [disabled]="assignment.submitted"
+                  class="p-button-success"></button>
+        </div>
+      </div>
+
+      <div class="p-grid">
+        <div class="p-col-6">
+          <p><strong><i class="pi pi-calendar"></i> Due Date:</strong> {{assignment.dueDate | date:'full'}}</p>
+        </div>
+        <div class="p-col-6">
+          <p><strong>Status:</strong> 
+            <span class="status-badge {{assignment.submitted ? 'status-submitted' : 'status-overdue'}}">
+              {{assignment.submitted ? 'Submitted' : 'Not Submitted'}}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <p-panel header="Instructions" [toggleable]="true" [collapsed]="false" class="instructions-panel">
+        <p>{{assignment.instructions}}</p>
+      </p-panel>
+
+      <div *ngIf="assignment.submitted" class="submission-details">
+        <h3><i class="pi pi-check-circle"></i> Submission Details</h3>
+        <p><strong>Submitted on:</strong> {{assignment.submissionDate | date:'medium'}}</p>
+        <p><strong>Submission Type:</strong> {{assignment.submissionType}}</p>
+        
+        <div *ngIf="assignment.submissionType === 'text'">
+          <p><strong>Submission Content:</strong></p>
+          <div style="background: #f5f5f5; padding: 1rem; border-radius: 4px;">
+            {{assignment.submissionContent}}
+          </div>
+        </div>
+        
+        <div *ngIf="assignment.submissionType === 'file'">
+          <p><strong>Submitted File:</strong> {{assignment.submittedFileName}}</p>
+          <button pButton type="button" icon="pi pi-download" label="Download File" class="p-button-outlined"></button>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</div>
+
+<div *ngIf="loading" class="p-grid p-justify-center">
+  <div class="p-col-10" style="text-align: center;">
+    <p-progressSpinner></p-progressSpinner>
+    <p>Loading assignment details...</p>
+  </div>
+</div>
+
+<div *ngIf="!assignment && !loading" class="p-grid p-justify-center">
+  <div class="p-col-10" style="text-align: center;">
+    <h2>Assignment not found</h2>
+    <p-button icon="pi pi-arrow-left" label="Back to Assignments" routerLink="/"></p-button>
+  </div>
+</div>

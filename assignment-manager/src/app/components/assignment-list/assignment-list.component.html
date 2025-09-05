@@ -1,0 +1,43 @@
+<div class="p-grid p-justify-center">
+  <div class="p-col-10">
+    <h1>My Assignments</h1>
+    
+    <div class="p-inputgroup" style="margin-bottom: 2rem;">
+      <span class="p-inputgroup-addon">
+        <i class="pi pi-search"></i>
+      </span>
+      <input type="text" pInputText placeholder="Search assignments by title or course..." 
+             [(ngModel)]="searchText" (input)="filterAssignments()"
+             style="width: 100%">
+    </div>
+
+    <p-progressSpinner *ngIf="loading"></p-progressSpinner>
+
+    <div *ngIf="!loading">
+      <p-card *ngFor="let assignment of filteredAssignments" 
+              class="assignment-card"
+              (click)="viewAssignment(assignment)">
+        <div class="p-grid">
+          <div class="p-col-9">
+            <h2 style="margin-top: 0;">{{assignment.title}}</h2>
+            <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+              <span class="course-badge">{{assignment.course}}</span>
+              <span class="status-badge {{getStatusClass(assignment.dueDate, assignment.submitted)}}">
+                {{getStatusText(assignment.dueDate, assignment.submitted)}}
+              </span>
+            </div>
+            <p><i class="pi pi-calendar"></i> Due: {{assignment.dueDate | date:'fullDate'}}</p>
+          </div>
+          <div class="p-col-3 text-right">
+            <button pButton type="button" icon="pi pi-eye" 
+                    label="View Details" class="p-button-outlined"></button>
+          </div>
+        </div>
+      </p-card>
+
+      <p *ngIf="filteredAssignments.length === 0" class="no-assignments">
+        No assignments found.
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<div class="app-container">
+  <p-menubar [model]="items" style="border-radius: 0; border: none; border-bottom: 1px solid var(--surface-border);">
+    <ng-template pTemplate="start">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <i class="pi pi-book" style="font-size: 1.5rem; color: var(--primary-color);"></i>
+        <h2 style="margin: 0; color: var(--primary-color);">Assignment Manager</h2>
+      </div>
+    </ng-template>
+  </p-menubar>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2023 Assignment Manager. All rights reserved.</p>
+  </footer>
+</div>
+
+<p-toast position="top-right"></p-toast>
